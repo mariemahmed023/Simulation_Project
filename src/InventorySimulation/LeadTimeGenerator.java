@@ -1,18 +1,19 @@
+package InventorySimulation;
 import java.util.Random;
 
-public class DemandGenerator {
-    private final int[] demandValues;
+public class LeadTimeGenerator {
+    private final int[] leadTimeValues;
     private final double[] probabilities;
     private final double[] cumulativeProbabilities;
     private final Random random;
 
-    // Initializes the demand generator and validates probability distribution
-    public DemandGenerator(int[] demandValues, double[] probabilities, long seed) {
-        if (demandValues == null || probabilities == null || demandValues.length == 0 || demandValues.length != probabilities.length) {
-            throw new IllegalArgumentException("Demand values and probabilities must be non-empty and of equal length.");
+    // Initializes the Lead Time generator and validates probability distribution
+    public LeadTimeGenerator(int[] leadTimeValues, double[] probabilities, long seed) {
+        if (leadTimeValues == null || probabilities == null || leadTimeValues.length == 0 || leadTimeValues.length != probabilities.length) {
+            throw new IllegalArgumentException("Lead Time values and probabilities must be non-empty and of equal length.");
         }
 
-        this.demandValues = demandValues.clone();
+        this.leadTimeValues = leadTimeValues.clone();
         this.probabilities = probabilities.clone();
         this.cumulativeProbabilities = new double[probabilities.length];
         this.random = new Random(seed);
@@ -32,29 +33,27 @@ public class DemandGenerator {
         cumulativeProbabilities[cumulativeProbabilities.length - 1] = 1.0;
     }
 
-    // Maps a uniform random number u in [0.0, 1.0) to a demand value using the CDF
-    public int generateDemandFromRandom(double u) {
+    // Maps a uniform random number u in [0.0, 1.0) to a Lead Time value using the CDF
+    public int generateLeadTimeFromRandom(double u) {
         if (u < 0.0 || u >= 1.0) {
             throw new IllegalArgumentException("Random variate u must be in [0.0, 1.0).");
         }
         for (int i = 0; i < cumulativeProbabilities.length; i++) {
             if (u < cumulativeProbabilities[i]) {
-                return demandValues[i];
+                return leadTimeValues[i];
             }
         }
-        return demandValues[demandValues.length - 1];
+        return leadTimeValues[leadTimeValues.length - 1];
     }
 
     public double nextUniform() {
         return random.nextDouble();
     }
 
-    public int nextDemand() {
-        return generateDemandFromRandom(nextUniform());
-    }
+    public int nextLeadTime() { return generateLeadTimeFromRandom(nextUniform()); }
 
-    public int[] getDemandValues() {
-        return demandValues.clone();
+    public int[] getLeadTimeValues() {
+        return leadTimeValues.clone();
     }
 
     public double[] getProbabilities() {

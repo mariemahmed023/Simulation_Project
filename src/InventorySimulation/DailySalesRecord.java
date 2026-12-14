@@ -1,3 +1,4 @@
+package InventorySimulation;
 public class DailySalesRecord {
     private final int day;
     private final double randomNumber;
@@ -7,6 +8,9 @@ public class DailySalesRecord {
     private final int soldFromInventory;
     private final int soldFromShowroom;
     private final int totalSold;
+    private final int totalProfit;
+    private final int holdingCost;
+    private final int totalNetProfit;
     private final int shortage;
     private final int endingInventory;
     private final int endingShowroom;
@@ -20,6 +24,9 @@ public class DailySalesRecord {
             int soldFromInventory,
             int soldFromShowroom,
             int totalSold,
+            int totalProfit,
+            int holdingCost,
+            int totalNetProfit,
             int shortage,
             int endingInventory,
             int endingShowroom) {
@@ -31,6 +38,9 @@ public class DailySalesRecord {
         this.soldFromInventory = soldFromInventory;
         this.soldFromShowroom = soldFromShowroom;
         this.totalSold = totalSold;
+        this.totalProfit = totalProfit;
+        this.holdingCost = holdingCost;
+        this.totalNetProfit = totalNetProfit;
         this.shortage = shortage;
         this.endingInventory = endingInventory;
         this.endingShowroom = endingShowroom;
@@ -44,6 +54,9 @@ public class DailySalesRecord {
     public int getSoldFromInventory() { return soldFromInventory; }
     public int getSoldFromShowroom() { return soldFromShowroom; }
     public int getTotalSold() { return totalSold; }
+    public int getTotalProfit() { return totalProfit; }
+    public int getHoldingCost() { return holdingCost; }
+    public int getTotalNetProfit() { return totalNetProfit; }
     public int getShortage() { return shortage; }
     public int getEndingInventory() { return endingInventory; }
     public int getEndingShowroom() { return endingShowroom; }

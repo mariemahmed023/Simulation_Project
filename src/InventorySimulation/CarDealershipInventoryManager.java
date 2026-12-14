@@ -1,9 +1,13 @@
+package InventorySimulation;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class CarDealershipInventoryManager {
     public static final int MAX_INVENTORY_CAPACITY = 10;
     public static final int MAX_SHOWROOM_CAPACITY = 5;
+    public static final int CAR_SELLING_PROFIT = 10000;
+    public static final int CAR_HOLDING_COST = 1000;
 
     private int inventory;
     private int showroom;
@@ -58,6 +62,10 @@ public class CarDealershipInventoryManager {
 
         int totalSoldToday = soldFromInv + soldFromShow;
         int shortageToday = demand - totalSoldToday;
+        int totalProfitToday = (totalSoldToday * CAR_SELLING_PROFIT);
+        int holdingCostToday = (getInventory() + getShowroom()) * CAR_HOLDING_COST;
+        int totalNetProfitToday = totalProfitToday - holdingCostToday;
+
 
         this.totalDemand += demand;
         this.totalSoldCars += totalSoldToday;
@@ -72,6 +80,9 @@ public class CarDealershipInventoryManager {
                 soldFromInv,
                 soldFromShow,
                 totalSoldToday,
+                totalProfitToday,
+                holdingCostToday,
+                totalNetProfitToday,
                 shortageToday,
                 this.inventory,
                 this.showroom

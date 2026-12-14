@@ -1,3 +1,5 @@
+package InventorySimulation;
+
 public class SalesInventoryTestCases {
 
     public static void main(String[] args) {
